@@ -13,7 +13,7 @@ function steps(root,ms,change){
 }
 // Runs only while the scene is on screen
 function play(root,frame){
-  let id=0,last=0,on=false;const f=n=>{if(!root.classList.contains('on')){id=0;return}id=on&&!calm?requestAnimationFrame(f):0;const d=Math.min(.05,(n-last)/1000||0);last=n;mouse.x+=(mouse.tx-mouse.x)*.03;mouse.y+=(mouse.ty-mouse.y)*.03;frame(d,n/1000)};
+  let id=0,last=0,on=false;const f=n=>{if(!root.classList.contains('on')){id=0;return}id=on&&!calm?requestAnimationFrame(f):0;if(PHONE.matches&&last&&n-last<30)return;const d=Math.min(.05,(n-last)/1000||0);last=n;mouse.x+=(mouse.tx-mouse.x)*.03;mouse.y+=(mouse.ty-mouse.y)*.03;frame(d,n/1000)};
   const wake=()=>{if(on&&!id){last=0;id=requestAnimationFrame(f)}};root.addEventListener('show',wake);
   new IntersectionObserver(l=>{on=l[l.length-1].isIntersecting;wake()},{threshold:.02}).observe(root);
   return()=>requestAnimationFrame(f);
