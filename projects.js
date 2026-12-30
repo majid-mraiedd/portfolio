@@ -16,8 +16,10 @@ function play(root,frame){
   let id=0,last=0,on=false;const f=n=>{if(!root.classList.contains('on')){id=0;return}id=on&&!calm?requestAnimationFrame(f):0;if(PHONE.matches&&last&&n-last<30)return;const d=Math.min(.05,(n-last)/1000||0);last=n;mouse.x+=(mouse.tx-mouse.x)*.03;mouse.y+=(mouse.ty-mouse.y)*.03;frame(d,n/1000)};
   const wake=()=>{if(on&&!id){last=0;id=requestAnimationFrame(f)}};root.addEventListener('show',wake);
   new IntersectionObserver(l=>{on=l[l.length-1].isIntersecting;wake()},{threshold:.02}).observe(root);
-  return()=>requestAnimationFrame(f);
+  return()=>frame(0,performance.now()/1000); // draws at once, so a resize never shows an empty picture
 }
+// a new size is drawn in the same moment, so the picture is never empty
+const watch=(cv,size,draw)=>{let w=cv.clientWidth,h=cv.clientHeight;new ResizeObserver(()=>{if(cv.clientWidth===w&&cv.clientHeight===h)return;w=cv.clientWidth;h=cv.clientHeight;size();if(w)draw()}).observe(cv)};
 const fit=(cv,w,h)=>{const q=Math.min(devicePixelRatio||1,2);cv.width=Math.round(w*q);cv.height=Math.round(h*q);const g=cv.getContext('2d');g.setTransform(q,0,0,q,0,0);return g};
 
 /* ---------- pipeline: a pipe crossing a landscape made of contour lines ---------- */
@@ -36,7 +38,7 @@ const fit=(cv,w,h)=>{const q=Math.min(devicePixelRatio||1,2);cv.width=Math.round
   const levels=[...lines.reduce((m,[L,l])=>{const f=[];l.forEach((p,i)=>{if(l.length<70||i%2===0||i===l.length-1)f.push(p[0],p[2])});if(!m.has(L))m.set(L,[]);m.get(L).push(f);return m},new Map)];
   const N=140,A=-.98,B=1.1,pipe=Array.from({length:N+1},(_,i)=>{const x=mix(A,B,i/N),z=path(x);return[x,land(x,z)+.03,z]});
   const sens=[.1,.3,.5,.7,.9].map((u,i)=>({u,base:66-i*6,real:66-i*6,twin:66-i*6}));
-  let yaw=0,pitch=.62;
+  let yaw=0,pitch=.62,seen=-9; // on phones the readings change about twice a second
   const size=()=>{const r=cv.getBoundingClientRect();W=r.width;H=r.height;narrow=W<700||PHONE.matches;g=fit(cv,W,H);S=narrow?Math.min(W*.79,H*1.22):Math.min(W*.48,H*.94);cx=narrow?W*.455:W*.665;cy=narrow?H*.56:H*.575};
   const P=([x,y,z])=>{const c=Math.cos(yaw),s=Math.sin(yaw),X=x*c-z*s,Z=x*s+z*c,cp=Math.cos(pitch),sp=Math.sin(pitch),Y=y*cp-Z*-sp*-1,D=Z*cp+y*sp,k=S*.98/(3-D)*1.55;return[cx+X*k,cy-Y*k,D]};
   const stroke=(pts,from=0,to=pts.length)=>{g.beginPath();for(let i=from;i<to;i++){const p=pts[i];i===from?g.moveTo(p[0],p[1]):g.lineTo(p[0],p[1])}g.stroke()};
@@ -45,7 +47,7 @@ const fit=(cv,w,h)=>{const q=Math.min(devicePixelRatio||1,2);cv.width=Math.round
   const frame=(d,n)=>{if(!W)return;const t=tick(d),k=ease(clamp((t-.7)/1.6)),end=1-ease(clamp((t-5.7)/.8)),q=k*end;yaw=.1*Math.sin(n*.09)+mouse.x*.07;pitch=.62+.03*Math.sin(n*.13)-mouse.y*.04;
     sens.forEach((s,i)=>{const noise=.25*Math.sin(n*2.1+i*1.7)+.15*Math.sin(n*5.3+i);let real=s.base,twin=s.base;
       if(mode===1&&i>=2)real-=q*(17-(i-2)*1.5);if(mode===2&&i===3)real+=q*(9+9*Math.sin(n*9)*Math.sin(n*3.7));if(mode===3){twin-=q*14;if(i!==1)real-=q*14}
-      s.real=real+(mode===3&&i===1&&q>.05?0:noise);s.twin=twin;s.off=clamp((Math.abs(s.real-s.twin)-3)/6)});
+      s.real=real+(mode===3&&i===1&&q>.05?0:noise);s.twin=twin;s.off=clamp((Math.abs(s.real-s.twin)-3)/6)});if(!PHONE.matches||!(n-seen<.45&&n>=seen)){seen=n;sens.forEach(s=>s.txt=s.real.toFixed(1)+' bar')}
     g.clearRect(0,0,W,H);g.lineJoin=g.lineCap='round';
     g.lineWidth=1;{const c=Math.cos(yaw),s=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),F=S*1.519; // one stroke per height keeps this light
       for(const[L,ls]of levels){g.strokeStyle=`rgba(0,0,0,${(.12+L*.4).toFixed(3)})`;g.beginPath();for(const l of ls)for(let i=0;i<l.length;i+=2){const x=l[i],z=l[i+1],Z=x*s+z*c,k=F/(3-Z*cp-L*sp),X=cx+(x*c-z*s)*k,Y=cy-(L*cp-Z*sp)*k;i?g.lineTo(X,Y):g.moveTo(X,Y)}g.stroke()}}
@@ -66,10 +68,10 @@ const fit=(cv,w,h)=>{const q=Math.min(devicePixelRatio||1,2);cv.width=Math.round
       g.strokeStyle='#000';g.lineWidth=1.4;g.beginPath();g.arc(w[0],w[1],narrow?8:10,0,TAU);g.fillStyle='#f6f6f6';g.fill();g.stroke();
       g.fillStyle='#000';g.beginPath();g.arc(r[0],r[1],narrow?4:5,0,TAU);g.fill();
       if(s.off>.02)for(const o of[0,.5]){const a=(n*.7+o)%1;g.strokeStyle=`rgba(0,0,0,${(1-a)*s.off})`;g.lineWidth=1.5;g.beginPath();g.arc(r[0],r[1],8+a*26,0,TAU);g.stroke()}
-      if(!narrow||s.off>.4||[0,2,4].includes(sens.indexOf(s))){g.font=`600 ${narrow?13:15}px Inter,Helvetica,sans-serif`;g.lineWidth=5;g.strokeStyle='#f6f6f6';const y=lo-(narrow?16:20);g.strokeText(s.real.toFixed(1)+' bar',r[0],y);g.fillStyle=`rgba(0,0,0,${.75+.25*s.off})`;g.fillText(s.real.toFixed(1)+' bar',r[0],y)}});
+      if(!narrow||s.off>.4||[0,2,4].includes(sens.indexOf(s))){g.font=`600 ${narrow?13:15}px Inter,Helvetica,sans-serif`;g.lineWidth=5;g.strokeStyle='#f6f6f6';const y=lo-(narrow?16:20);g.strokeText(s.txt,r[0],y);g.fillStyle=`rgba(0,0,0,${.75+.25*s.off})`;g.fillText(s.txt,r[0],y)}});
     g.font=`400 ${narrow?13:15}px Inter,Helvetica,sans-serif`;g.lineWidth=5;for(const[i,w]of[[0,'Wellhead'],[N,'Terminal']]){const e=p[i],y=e[1]+(narrow?26:34);g.strokeStyle='#f6f6f6';g.strokeText(w,e[0],y);g.fillStyle='#3a3a3a';g.fillText(w,e[0],y)}
   };
-  size();const once=play(root,frame);new ResizeObserver(()=>{size();if(calm)once()}).observe(cv);
+  size();const once=play(root,frame);watch(cv,size,once);
   window.__pipe=(m,t)=>{root.querySelectorAll('.steps button')[m].click();tick(t-.0001);size();frame(0,t+3)};
 }
 
@@ -88,7 +90,7 @@ const fit=(cv,w,h)=>{const q=Math.min(devicePixelRatio||1,2);cv.width=Math.round
     if(mode===3)for(let i=0;i<4;i++){const a=(n*.28+i/4)%1,k=c.w*.62+a*W*.3;g.strokeStyle=`rgba(0,0,0,${((1-a)*.32*clamp(t*1.5)).toFixed(3)})`;g.lineWidth=1.5;for(const s of[0,Math.PI]){g.beginPath();g.arc(c.x,c.y,k,s-.55,s+.55);g.stroke()}}
     const w=mode===3?Math.floor((t-.5)/1.35):-1;read.forEach((e,i)=>e.classList.toggle('hi',i===w));const loud=mode===3&&w>=0&&w<read.length;
     bars.forEach((b,i)=>b.style.transform=`scaleY(${(loud?.18+.82*Math.abs(Math.sin(n*5.2+i*.9)*Math.sin(n*2.3+i*.37)):.1).toFixed(3)})`)};
-  size();const once=play(root,frame);new ResizeObserver(()=>{size();if(calm)once()}).observe(cv);
+  size();const once=play(root,frame);watch(cv,size,once);
   window.__bayan=(m,t)=>{root.querySelectorAll('.steps button')[m].click();tick(t-.0001);size();frame(0,t+3)};
 }
 
@@ -104,7 +106,7 @@ function scene(sel,ms,words,draw,start){
   const dot=(x,y,r,a=1,ring)=>{if(a<.01||r<=0)return;g.beginPath();g.arc(x,y,r,0,TAU);if(ring){g.fillStyle=paper;g.globalAlpha=clamp(a);g.fill();g.globalAlpha=1;g.strokeStyle=ink(a);g.lineWidth=1.5;g.stroke()}else{g.fillStyle=ink(a);g.fill()}};
   const text=(s,x,y,a=1,px=15,b=600,al='center')=>{if(a<.02)return;g.font=`${b} ${px}px Inter,Helvetica,Arial,sans-serif`;g.textAlign=al;g.textBaseline='middle';g.globalAlpha=clamp(a);g.lineWidth=5;g.strokeStyle=paper;g.strokeText(s,x,y);g.fillStyle=dark?'#fff':'#000';g.fillText(s,x,y);g.globalAlpha=1};
   const frame=(d,n)=>{if(!o.W)return;t=tick(d);w.forEach((v,i)=>w[i]=mix(v,i===mode?1:0,1-Math.exp(-d*3.4)));g.clearRect(0,0,o.W,o.H);g.lineJoin=g.lineCap='round';draw({...o,g,w,t,n,mode,cam,ink,line,dot,text,paper})};
-  size();const once=play(root,frame);new ResizeObserver(()=>{size();if(calm)once()}).observe(cv);
+  size();const once=play(root,frame);watch(cv,size,once);
   root.show=(m,at)=>{root.querySelectorAll('.steps button')[m].click();size();tick(at);w.forEach((_,i)=>w[i]=i===m?1:0);frame(0,at+3)};
 }
 const seeded=s=>()=>(s=s*16807%2147483647)/2147483647,pulse=(a,b,t)=>[mix(a[0],b[0],t),mix(a[1],b[1],t)];
