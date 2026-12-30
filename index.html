@@ -175,9 +175,9 @@ a.cv{text-decoration:none;font-family:inherit;font-size:16px;margin-top:clamp(12
 /* one white for both light pages, and the bar between them */
 .pillar,.pale{background:radial-gradient(ellipse 46vw 74vh at 71% 50%,#fff 0,#f4f4f4 45%,#d6d6d6 135%)!important}.work.light{background:#e6e6e6}
 @media(max-width:760px),(max-aspect-ratio:1/1){.pillar,.pale{background:#ededed!important}.work.light{background:#ededed}}
-html,body{background:#000!important}.bar{position:relative;z-index:5;height:12px;background:#000;--r:0px}.bar::before,.bar::after{content:"";position:absolute;left:0;right:0;height:var(--r);pointer-events:none;background-repeat:no-repeat;background-size:var(--r) var(--r)}
-/* every page is a card: its corners round off only while it moves */
-.bar::before{bottom:calc(100% - 1.5px);background-image:radial-gradient(circle at 100% 0,transparent calc(var(--r) - .7px),#000 var(--r)),radial-gradient(circle at 0 0,transparent calc(var(--r) - .7px),#000 var(--r));background-position:0 100%,100% 100%}.bar::after{top:calc(100% - 1.5px);background-image:radial-gradient(circle at 100% 100%,transparent calc(var(--r) - .7px),#000 var(--r)),radial-gradient(circle at 0 100%,transparent calc(var(--r) - .7px),#000 var(--r));background-position:0 0,100% 0}
+.bar{position:relative;z-index:5;height:0}
+/* laptop: pages meet edge to edge, with one fine line between the two white ones */
+.pillar+.bar::after{content:"";position:absolute;left:clamp(24px,5vw,96px);right:clamp(24px,5vw,96px);top:0;height:1px;background:rgba(0,0,0,.22)}
 /* the end: contact */
 .end{position:relative;min-height:100vh;min-height:100svh;background:#000;color:#fff;overflow:hidden;font-family:Inter,'Helvetica Neue',Arial,sans-serif}.end::before{content:"";position:absolute;inset:0;background:url(lines.svg) center/cover;opacity:.2;transform:scaleX(-1)}
 .end>h2{position:absolute;top:clamp(20px,3.4vh,34px);left:clamp(24px,5vw,96px);height:clamp(54px,6.6vh,70px);display:flex;align-items:center;font:300 clamp(18px,1.9vw,38px)/1.2 Archivo,'Helvetica Neue',Arial,sans-serif;font-stretch:125%;letter-spacing:.2em;text-transform:uppercase}
@@ -208,6 +208,9 @@ html,body{background:#000!important}.bar{position:relative;z-index:5;height:12px
 .menu{position:fixed!important;top:0!important;left:50%!important;height:50px!important;transform:translateX(-50%)!important;gap:clamp(15px,4.6vw,34px)!important}.menu a{font-size:clamp(14px,3.85vw,18px)!important;padding:9px 0!important}.menu a::after{bottom:1px}
 .menu::before{inset:0 auto auto 50%;width:100vw;height:62px;margin-left:-50vw;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent);-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(0,0,0,.9)}.menu.ink::before{background:rgba(237,237,237,.93)}
 .lg,.work>h2,.end>h2{display:none!important}.sm{display:inline}
+html,body{background:#000!important}.bar{position:relative;z-index:5;height:12px;background:#000;--r:0px}.bar::before,.pillar+.bar::after,.bar::after{content:"";position:absolute;left:0;right:0;background-color:transparent;height:var(--r);pointer-events:none;background-repeat:no-repeat;background-size:var(--r) var(--r)}
+/* every page is a card: its corners round off only while it moves */
+.bar::before{bottom:calc(100% - 1.5px);background-image:radial-gradient(circle at 100% 0,transparent calc(var(--r) - .7px),#000 var(--r)),radial-gradient(circle at 0 0,transparent calc(var(--r) - .7px),#000 var(--r));background-position:0 100%,100% 100%}.pillar+.bar::after,.bar::after{top:calc(100% - 1.5px);background-image:radial-gradient(circle at 100% 100%,transparent calc(var(--r) - .7px),#000 var(--r)),radial-gradient(circle at 0 100%,transparent calc(var(--r) - .7px),#000 var(--r));background-position:0 0,100% 0}
 /* home */
 .top{--w:min(66vw,calc((var(--sc) - 216px - 24.4vw)/1.66))!important;display:grid!important;grid-template:62px auto auto minmax(0,1fr) 46px/1fr max-content max-content max-content 1fr;justify-content:center;align-items:center;column-gap:8px;padding:0 0 calc(20px + var(--ex))!important}
 .top .who,.who .later{display:contents!important}.top .sig{grid-area:2/1/3/6;justify-self:center;width:88vw;margin:0!important}.top blockquote{grid-area:3/1/4/6;margin:12px auto 0!important;font-size:min(4.05vw,24px)!important}
