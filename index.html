@@ -194,7 +194,7 @@ a.cv{text-decoration:none;font-family:inherit;font-size:16px;margin-top:clamp(12
 .info .cv{color:#000;border-color:rgba(0,0,0,.2);background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(255,255,255,.55));box-shadow:0 1px 3px rgba(0,0,0,.1),inset 0 1px 0 #fff}.info .cv:hover{background:#fff}.info .cv:focus-visible{outline-color:#000}
 /* the menu stays readable over anything: a soft blur with no edges */
 .menu::before{content:"";position:absolute;z-index:-1;inset:5px -48px;-webkit-backdrop-filter:blur(11px);backdrop-filter:blur(11px);-webkit-mask:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent),linear-gradient(transparent,#000 12px,#000 calc(100% - 12px),transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent),linear-gradient(transparent,#000 12px,#000 calc(100% - 12px),transparent);mask-composite:intersect;background:rgba(0,0,0,.42);transition:background-color .3s}.menu.ink::before{background:rgba(236,236,236,.62)}
-.sm,.ticks{display:none}.cvs{display:inline-flex;vertical-align:top;height:44px;box-sizing:border-box;margin-top:clamp(18px,3.6vh,32px);border-radius:22px;overflow:hidden;clip-path:inset(-8px)}
+.sm,.ticks,.sep{display:none}.cvs{display:inline-flex;vertical-align:top;height:44px;box-sizing:border-box;margin-top:clamp(18px,3.6vh,32px);border-radius:22px;overflow:hidden;clip-path:inset(-8px)}
 .intro .cvs{clip-path:inset(-8px 104% -8px -8px)}.open .cvs{transition:clip-path .7s .4s cubic-bezier(.45,.05,.25,1)}
 .top .cvs .cv{margin:0!important;height:100%!important;border:0;border-radius:0;box-shadow:none;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;clip-path:none!important;transition:background-color .2s}.top .cvs .cv:hover{background:rgba(255,255,255,.16)}.top .cvs .cv:focus-visible{outline:2px solid #fff;outline-offset:-5px;border-radius:22px}
 .top .cvs .dl{padding:0 17px 0 14px;position:relative}.top .cvs .dl::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:1.5px;background:rgba(255,255,255,.38)}.body{display:flex;flex-direction:column;align-items:flex-start}
@@ -222,8 +222,8 @@ a.cv{text-decoration:none;font-family:inherit;font-size:16px;margin-top:clamp(12
 .job h3{grid-area:1/1;margin:0 54px!important;width:auto!important;max-width:none!important;font-size:clamp(17px,4.9vw,31px)!important;line-height:1.22!important;min-height:calc(2.44em + 22px)!important;padding-bottom:22px!important}.info .tag{grid-area:4/1;text-align:left;font-size:clamp(15px,4.15vw,25px)!important;line-height:1.3!important;margin:8px 6vw 0!important}
 .job .stage,.bayan .stage{grid-area:2/1;height:100%!important;min-height:0;-webkit-mask:none!important;mask:none!important}
 .phone{grid-area:2/1;align-self:center;justify-self:center;position:relative!important;margin:0!important;height:90%!important;padding:10px 9px 12px!important;border-radius:24px!important;border-width:1.6px!important;box-shadow:0 0 0 3.5px #fff,0 0 0 4.7px #000!important}.phone>b{font-size:calc(var(--st)*.05)!important}.t.a{font-size:calc(var(--st)*.045)!important;line-height:1.6!important}.t.b,.t.c{font-size:calc(var(--st)*.068)!important}.wave{height:20px!important;gap:1.6px!important}
-.play{grid-area:3/1;padding:0 20px!important;width:auto!important}.play .say{font-size:clamp(12.5px,3.4vw,19px)!important;line-height:1.3!important;min-height:2.6em!important;margin:0!important;display:grid;place-content:center;text-align:center;font-weight:400!important;color:#555!important;text-wrap:balance}.play .steps,.play small{display:none!important}
-.body{grid-area:5/1;position:relative;display:flex!important;flex-direction:column;align-items:stretch;padding:1px 6vw 0;min-height:0;box-sizing:border-box}.body .role,.body .stack{font-size:clamp(13px,3.5vw,21px)!important;line-height:1.35!important;margin:0!important}.body h4{font-size:clamp(14px,3.8vw,23px)!important;line-height:1.3!important;margin:auto 0 0!important}.body .stack{margin-top:auto!important}.body ul{margin:1px 0 0!important;min-height:0!important}.body li{font-size:clamp(13.5px,3.7vw,22px)!important;line-height:1.36!important;margin:0!important;padding-left:15px!important;min-height:0!important}.body li::before{left:2px!important;top:.52em!important;width:5px!important;height:5px!important}.body li+li{margin-top:2px!important}
+.play{grid-area:3/1;padding:0 20px!important;width:auto!important}.play .say{font-size:clamp(12.5px,3.4vw,19px)!important;line-height:1.3!important;min-height:2.6em!important;margin:0!important;display:grid;place-content:center;text-align:center;font-weight:400!important;color:#555!important;text-wrap:balance}.play .steps{gap:7px!important;margin:-5px 0 -3px!important;padding:0 1.2vw}.steps button{min-height:0!important;height:18px;padding:0!important;font-size:0!important;background-position:0 50%,0 50%!important}.play small{display:none!important}
+.body{grid-area:5/1;position:relative;display:flex!important;flex-direction:column;align-items:stretch;padding:1px 6vw 0;min-height:0;box-sizing:border-box}.body .role,.body .stack{font-size:clamp(13px,3.5vw,21px)!important;line-height:1.35!important;margin:0!important}.body h4{font-size:clamp(14px,3.8vw,23px)!important;line-height:1.3!important;margin:auto 0 0!important}.body .sep{display:block;flex:none;width:82.2vw;height:1px;margin:auto 0;background:rgba(0,0,0,.2)}.body .sep+*{margin-top:0!important}.body ul{margin:1px 0 0!important;min-height:0!important}.body li{font-size:clamp(13.5px,3.7vw,22px)!important;line-height:1.36!important;margin:0!important;padding-left:15px!important;min-height:0!important}.body li::before{left:2px!important;top:.52em!important;width:5px!important;height:5px!important}.body li+li{margin-top:2px!important}
 .body .cv{position:absolute;right:6vw;top:-8px;margin:0!important;height:32px;padding:0 13px;font-size:13.5px}
 .bar i{display:none}
 /* contact */
@@ -279,11 +279,11 @@ a.cv{text-decoration:none;font-family:inherit;font-size:16px;margin-top:clamp(12
 <div class="body"><p class="role">Team leader and AI lead, funded graduation project</p>
 <h4>The Problem</h4>
 <ul><li><span class="lg">False sensor data can hide a leak or stop production</span><span class="sm">False data can hide a leak in the pipeline</span></li><li><span class="lg">Operators cannot tell a fault from a cyberattack</span><span class="sm">Faults and cyberattacks can look the same</span></li></ul>
-<h4>The Solution</h4>
+<i class="sep"></i><h4>The Solution</h4>
 <ul><li><span class="lg"><b>Digital twin</b> predicts every sensor in <b>real time</b></span><span class="sm">A <b>digital twin</b> predicts every sensor live</span></li><li><span class="lg"><b>Machine learning</b> detects leaks, faults and attacks</span><span class="sm"><b>Machine learning</b> spots leaks and attacks</span></li></ul>
-<h4>The Progress</h4>
+<i class="sep"></i><h4>The Progress</h4>
 <ul><li><span class="lg">Awarded <b>research funding</b>, now in development</span><span class="sm">Awarded <b>research funding</b>, now being built</span></li></ul>
-<p class="stack"><b>Tech Stack</b>Machine Learning, Digital Twin, ICS Security</p></div></div>
+<i class="sep"></i><p class="stack"><span class="lg"><b>Tech Stack</b>Machine Learning, Digital Twin, ICS Security</span><span class="sm"><b>Tech Stack</b>AI, Digital Twin, ICS Security</span></p></div></div>
 <div class="play"><p class="say" aria-live="off"></p><div class="steps"><button type="button">Normal</button><button type="button">Leak</button><button type="button">Broken Sensor</button><button type="button">Cyberattack</button></div><small>Illustration with sample readings</small></div>
 </article>
 <article class="job bayan pale" data-name="Bayan: Arabic Reading Assistant">
@@ -293,11 +293,11 @@ a.cv{text-decoration:none;font-family:inherit;font-size:16px;margin-top:clamp(12
 <div class="body"><p class="role"><span class="lg">Evaluation and benchmarking lead, team of six</span><span class="sm">Evaluation lead, team of six</span></p>
 <h4>The Problem</h4>
 <ul><li><span class="lg">Dyslexia affects about <b>1 in 10</b> Arab primary pupils</span><span class="sm"><b>Dyslexia</b>: about <b>1 in 10</b> Arab primary pupils</span></li><li><span class="lg">Formal Arabic is dense and leaves out vowel marks</span><span class="sm">Formal Arabic leaves out the vowel marks</span></li></ul>
-<h4>The Solution</h4>
+<i class="sep"></i><h4>The Solution</h4>
 <ul><li><span class="lg"><b>Fine-tuned transformers</b> rewrite it in simple Arabic</span><span class="sm"><b>AI models</b> rewrite text in simple Arabic</span></li><li><span class="lg"><b>On-device AI</b> adds vowels and reads aloud, offline</span><span class="sm"><b>On-device AI</b> adds vowels and reads aloud</span></li></ul>
-<h4>The Result</h4>
+<i class="sep"></i><h4>The Result</h4>
 <ul><li><span class="lg"><b>Benchmarked</b> on over <b>10,000 sentences</b></span><span class="sm"><b>Benchmarked</b> on over <b>10,000 sentences</b></span></li><li><span class="lg">A reader with dyslexia found <b>17 of 30</b> easier to read</span><span class="sm"><b>17 of 30</b> read easier for a dyslexic reader</span></li></ul>
-<p class="stack"><b>Tech Stack</b>PyTorch, AraT5v2, AraBART, ONNX, Android</p>
+<i class="sep"></i><p class="stack"><span class="lg"><b>Tech Stack</b>PyTorch, AraT5v2, AraBART, ONNX, Android</span><span class="sm"><b>Tech Stack</b>PyTorch, AraT5v2, ONNX, Android</span></p>
 <a class="cv" href="https://github.com/Cogni-Libya/Bayan" target="_blank" rel="noopener"><span class="lg">View On GitHub</span><span class="sm">GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div></div>
 <div class="phone" role="img" aria-label="Phone showing an Arabic sentence being simplified, given vowel marks and read aloud"><b lang="ar" dir="rtl">بيان</b><div class="page" lang="ar" dir="rtl"><p class="t a">يتعين على المواطنين الالتزام بالتعليمات الصادرة عن الجهات المختصة</p><p class="t b">على الناس اتباع التعليمات</p><p class="t c"><span>عَلَى</span> <span>النَّاسِ</span> <span>اتِّبَاعُ</span> <span>التَّعْلِيمَاتِ</span></p></div><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 <div class="play"><p class="say" aria-live="off"></p><div class="steps"><button type="button">Original</button><button type="button">Simplify</button><button type="button">Vowel Marks</button><button type="button">Read Aloud</button></div><small>Illustration with a sample sentence</small></div>
@@ -309,11 +309,11 @@ a.cv{text-decoration:none;font-family:inherit;font-size:16px;margin-top:clamp(12
 <div class="body"><p class="role">Co-founder and CTO</p>
 <h4>The Problem</h4>
 <ul><li><span class="lg">Schools run on paper, chat groups and separate apps</span><span class="sm">Schools run on paper, chats and many apps</span></li><li><span class="lg">Teachers, parents and managers stay disconnected</span><span class="sm">Teachers and parents stay disconnected</span></li></ul>
-<h4>The Solution</h4>
+<i class="sep"></i><h4>The Solution</h4>
 <ul><li><span class="lg"><b>Full-stack SaaS</b> with <b>nine role-based dashboards</b></span><span class="sm"><b>Full-stack SaaS</b> with <b>nine dashboards</b></span></li><li><span class="lg"><b>Multi-tenant architecture</b> isolates each school’s data</span><span class="sm"><b>Multi-tenant</b>: each school’s data is separate</span></li></ul>
-<h4>The Progress</h4>
+<i class="sep"></i><h4>The Progress</h4>
 <ul><li><span class="lg">Demonstrated to <b>5 schools</b> with over <b>35 campuses</b></span><span class="sm">Shown to <b>5 schools</b> with over <b>35 campuses</b></span></li><li>Now being rebuilt around their feedback</li></ul>
-<p class="stack"><b>Tech Stack</b>React, Node.js, Express, PostgreSQL</p></div></div>
+<i class="sep"></i><p class="stack"><b>Tech Stack</b>React, Node.js, Express, PostgreSQL</p></div></div>
 <div class="play"><p class="say" aria-live="off"></p><div class="steps"><button type="button">One School</button><button type="button">Every Role</button><button type="button">Many Schools</button><button type="button">Separate Data</button></div><small>Illustration of how the platform is organized</small></div>
 </article>
 <article class="job opti pale" data-name="OptiFlow: Hand Gesture Control">
@@ -323,11 +323,11 @@ a.cv{text-decoration:none;font-family:inherit;font-size:16px;margin-top:clamp(12
 <div class="body"><p class="role">Solo project</p>
 <h4>The Problem</h4>
 <ul><li><span class="lg">A mouse and keyboard tie people to the desk</span><span class="sm">A mouse and keyboard tie you to the desk</span></li><li>Webcam tracking makes the cursor shake</li></ul>
-<h4>The Solution</h4>
+<i class="sep"></i><h4>The Solution</h4>
 <ul><li><span class="lg"><b>Computer vision</b> tracks <b>21 points</b> on the hand live</span><span class="sm"><b>Computer vision</b> tracks <b>21 points</b> per hand</span></li><li>A <b>smoothing filter</b> keeps the cursor steady</li></ul>
-<h4>The Result</h4>
+<i class="sep"></i><h4>The Result</h4>
 <ul><li><span class="lg"><b>7 hand gestures</b> move, click and control apps</span><span class="sm"><b>7 hand gestures</b> move, click and control</span></li><li><span class="lg">Runs on a normal webcam, with no extra hardware</span><span class="sm">Runs on a normal webcam, nothing extra</span></li></ul>
-<p class="stack"><b>Tech Stack</b>Python, MediaPipe, OpenCV, NumPy</p></div></div>
+<i class="sep"></i><p class="stack"><b>Tech Stack</b>Python, MediaPipe, OpenCV, NumPy</p></div></div>
 <div class="play"><p class="say" aria-live="off"></p><div class="steps"><button type="button">Track</button><button type="button">Move</button><button type="button">Click</button><button type="button">Shortcuts</button></div><small>Illustration of how the program works</small></div>
 </article>
 <article class="job heart pale" data-name="Heart Disease Prediction">
@@ -337,11 +337,11 @@ a.cv{text-decoration:none;font-family:inherit;font-size:16px;margin-top:clamp(12
 <div class="body"><p class="role">Data analysis, team of four</p>
 <h4>The Problem</h4>
 <ul><li><span class="lg">Heart disease is the <b>leading cause of death</b> worldwide</span><span class="sm">Heart disease is the <b>top cause of death</b></span></li><li><span class="lg">Its warning signs hide across many test results</span><span class="sm">Its signs hide across many test results</span></li></ul>
-<h4>The Solution</h4>
+<i class="sep"></i><h4>The Solution</h4>
 <ul><li><span class="lg"><b>Data analysis</b> of 303 patients found the key signs</span><span class="sm"><b>Data analysis</b> found the key warning signs</span></li><li><span class="lg"><b>Machine learning</b> predicts who has the disease</span><span class="sm"><b>Machine learning</b> predicts who has it</span></li></ul>
-<h4>The Result</h4>
+<i class="sep"></i><h4>The Result</h4>
 <ul><li><span class="lg"><b>89% accuracy</b> on patients it had never seen</span><span class="sm"><b>89% accuracy</b> on patients new to the model</span></li><li><span class="lg">Caught <b>26 of 28</b> patients with heart disease</span><span class="sm">Caught <b>26 of 28</b> patients with the disease</span></li></ul>
-<p class="stack"><b>Tech Stack</b>Python, scikit-learn, Pandas, Seaborn</p>
+<i class="sep"></i><p class="stack"><b>Tech Stack</b>Python, scikit-learn, Pandas, Seaborn</p>
 <a class="cv" href="https://github.com/DS-Class-Project-Group/heart-disease-ml" target="_blank" rel="noopener"><span class="lg">View On GitHub</span><span class="sm">GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div></div>
 <div class="play"><p class="say" aria-live="off"></p><div class="steps"><button type="button">Patients</button><button type="button">Test Results</button><button type="button">Strongest Signs</button><button type="button">Final Test</button></div><small>Study project, not a medical tool</small></div>
 </article>
@@ -352,11 +352,11 @@ a.cv{text-decoration:none;font-family:inherit;font-size:16px;margin-top:clamp(12
 <div class="body"><p class="role">Solo project</p>
 <h4>The Problem</h4>
 <ul><li><span class="lg">One roster decision has <b>31,824</b> possible outcomes</span><span class="sm">One roster decision has <b>31,824</b> outcomes</span></li><li><span class="lg">Only <b>1,458</b> of them respect the salary limit</span><span class="sm">Only <b>1,458</b> of them fit the salary limit</span></li></ul>
-<h4>The Solution</h4>
+<i class="sep"></i><h4>The Solution</h4>
 <ul><li><span class="lg">A <b>scoring model</b> rates how each player fits the star</span><span class="sm">A <b>scoring model</b> rates how players fit</span></li><li><span class="lg"><b>Constraint optimization</b> finds the best legal roster</span><span class="sm"><b>Constraint optimization</b> picks the team</span></li></ul>
-<h4>The Result</h4>
+<i class="sep"></i><h4>The Result</h4>
 <ul><li><span class="lg">A complete <b>15-player roster</b>, under the salary limit</span><span class="sm">A full <b>15-player roster</b> under the limit</span></li></ul>
-<p class="stack"><span class="lg"><b>Tech Stack</b>Python, Google OR-Tools, Pandas, Matplotlib</span><span class="sm"><b>Tech Stack</b>Python, OR-Tools, Pandas, Matplotlib</span></p>
+<i class="sep"></i><p class="stack"><span class="lg"><b>Tech Stack</b>Python, Google OR-Tools, Pandas, Matplotlib</span><span class="sm"><b>Tech Stack</b>Python, OR-Tools, Pandas, Matplotlib</span></p>
 <a class="cv" href="https://github.com/majid-mraiedd/NBA-Trade-AI" target="_blank" rel="noopener"><span class="lg">View On GitHub</span><span class="sm">GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div></div>
 <div class="play"><p class="say" aria-live="off"></p><div class="steps"><button type="button">The Star</button><button type="button">The Options</button><button type="button">The Budget</button><button type="button">The Team</button></div><small>Real run for one team, using estimated 2026-27 salaries</small></div>
 </article>
@@ -367,11 +367,11 @@ a.cv{text-decoration:none;font-family:inherit;font-size:16px;margin-top:clamp(12
 <div class="body"><p class="role">Solo project, deep learning course</p>
 <h4>The Problem</h4>
 <ul><li><span class="lg">Online stores must sort huge numbers of photos</span><span class="sm">Online stores sort huge numbers of photos</span></li><li><span class="lg">Shirts, coats and pullovers look nearly identical</span><span class="sm">Shirts, coats and pullovers look alike</span></li></ul>
-<h4>The Solution</h4>
+<i class="sep"></i><h4>The Solution</h4>
 <ul><li><span class="lg"><b>Convolutional neural network (CNN)</b> built from scratch</span><span class="sm"><b>Neural network (CNN)</b> built from scratch</span></li><li><span class="lg"><b>Deep learning</b> on a dataset of <b>60,000 images</b></span><span class="sm"><b>Deep learning</b>, trained on <b>60,000 images</b></span></li></ul>
-<h4>The Result</h4>
+<i class="sep"></i><h4>The Result</h4>
 <ul><li><span class="lg"><b>91.1% accuracy</b> on 10,000 images it had never seen</span><span class="sm"><b>91.1% accuracy</b> on <b>10,000 new images</b></span></li></ul>
-<p class="stack"><b>Tech Stack</b>TensorFlow, Keras, NumPy, scikit-learn</p>
+<i class="sep"></i><p class="stack"><b>Tech Stack</b>TensorFlow, Keras, NumPy, scikit-learn</p>
 <a class="cv" href="https://github.com/majid-mraiedd/Fashion-MNIST-CNN" target="_blank" rel="noopener"><span class="lg">View On GitHub</span><span class="sm">GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div></div>
 <div class="play"><p class="say" aria-live="off"></p><div class="steps"><button type="button">Picture</button><button type="button">Numbers</button><button type="button">Patterns</button><button type="button">Answer</button></div><small>Illustration with sample pictures and scores</small></div>
 </article>
